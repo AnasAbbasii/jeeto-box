@@ -4,4 +4,4 @@ Disallow: /controller
 Disallow: /api/
 Disallow: /socket.io/
 
-Sitemap: https://jeetobox.pk/sitemap.xml
+Sitemap: https://jeeto-box.netlify.app/sitemap.xml
