@@ -47,6 +47,9 @@
     try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); } catch { return null; }
   })();
 
+  // A freshly scanned QR code wins over a session saved for an older room.
+  if (initialRoom && session?.roomId !== initialRoom) session = null;
+
   if (initialRoom) joinRoomInput.value = initialRoom;
   else if (session?.roomId) joinRoomInput.value = session.roomId;
 
@@ -57,8 +60,10 @@
   const cfg = window.JEETO_CONFIG || {};
   const isLocalOrigin = /^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(window.location.hostname);
   const canConnectBackend = isLocalOrigin || Boolean(cfg.backendUrl);
+  // WebSocket first; fall back to HTTP polling on networks that block it.
+  const socketOptions = { transports: ["websocket", "polling"], tryAllTransports: true };
   const socket = canConnectBackend && typeof io === "function"
-    ? (cfg.backendUrl ? io(cfg.backendUrl) : io())
+    ? (cfg.backendUrl ? io(cfg.backendUrl, socketOptions) : io(socketOptions))
     : null;
 
   function setConn(online) {
@@ -175,7 +180,16 @@
           if (res?.ok) {
             saveSession(res.state.roomId, res.playerToken, res.playerId);
             renderState(res.state);
+            return;
           }
+          // The room is gone (for example the backend restarted): go back to the join form.
+          sessionStorage.removeItem(SESSION_KEY);
+          session = null;
+          selectionSent = false;
+          confirmOverlay.hidden = true;
+          sochLoOverlay.hidden = true;
+          joinError.textContent = res?.error || "Room nahi mila! Check code.";
+          showOnly("join");
         });
       }
     });

@@ -71,8 +71,10 @@
   const cfg = window.JEETO_CONFIG || {};
   const isLocalOrigin = /^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(window.location.hostname);
   const canConnectBackend = isLocalOrigin || Boolean(cfg.backendUrl);
+  // WebSocket first; fall back to HTTP polling on networks that block it.
+  const socketOptions = { transports: ["websocket", "polling"], tryAllTransports: true };
   let socket = canConnectBackend && typeof io === "function"
-    ? (cfg.backendUrl ? io(cfg.backendUrl) : io())
+    ? (cfg.backendUrl ? io(cfg.backendUrl, socketOptions) : io(socketOptions))
     : null;
   let roomId = null;
   let hostToken = null;
@@ -169,16 +171,42 @@
   }
 
   if (socket) {
+    const createRoom = () => {
+      const publicAppUrl = isLocalOrigin ? "" : (cfg.publicAppUrl || window.location.origin);
+      socket.emit("host:create_room", { publicAppUrl }, (res) => {
+        if (!res?.ok) return;
+        roomId = res.roomId;
+        hostToken = res.hostToken;
+        updateQrDisplay(res.qrDataUrl, res.lanAvailable);
+        applyRoomState(res.state);
+      });
+    };
+
     socket.on("connect", () => {
-      if (!roomId) {
-        const publicAppUrl = isLocalOrigin ? "" : (cfg.publicAppUrl || window.location.origin);
-        socket.emit("host:create_room", { publicAppUrl }, (res) => {
-          if (!res?.ok) return;
-          roomId = res.roomId;
-          hostToken = res.hostToken;
-          updateQrDisplay(res.qrDataUrl, res.lanAvailable);
-          applyRoomState(res.state);
-        });
+      if (!roomId) return createRoom();
+      socket.emit("host:rejoin", { roomId, hostToken }, (res) => {
+        if (res?.ok) return applyRoomState(res.state);
+        // The backend restarted and the room is gone: return to setup with a fresh QR code.
+        roomId = null;
+        hostToken = null;
+        match = null;
+        sochLoBackdrop.hidden = true;
+        revealStageEl.hidden = true;
+        confettiLayer.innerHTML = "";
+        gameScreen.hidden = true;
+        startScreen.hidden = false;
+        createRoom();
+      });
+    });
+
+    // Let the backend go idle when this screen has been in the background for a while.
+    let hiddenTimer = null;
+    document.addEventListener("visibilitychange", () => {
+      clearTimeout(hiddenTimer);
+      if (document.hidden) {
+        hiddenTimer = setTimeout(() => socket.disconnect(), 5 * 60 * 1000);
+      } else if (!socket.active) {
+        socket.connect();
       }
     });
 
