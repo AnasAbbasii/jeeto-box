@@ -3,17 +3,17 @@
   publish = "dist"
 
 [build.environment]
+<<<<<<< HEAD
+  # Netlify Server (netlify/server/index.mjs) needs Node.js 24 or later.
+  NODE_VERSION = "24"
+=======
   PUBLIC_APP_URL = "https://jeeto-box.netlify.app"
+>>>>>>> origin/main
 
 [[redirects]]
   from = "/controller"
   to = "/controller.html"
   status = 200
-
-[[redirects]]
-  from = "/*"
-  to = "/404.html"
-  status = 404
 
 [[headers]]
   for = "/assets/*"

@@ -1,7 +1,8 @@
 const express = require("express");
-const http = require("http");
-const os = require("os");
 const path = require("path");
+<<<<<<< HEAD
+const { app, server, getLanIp, PORT } = require("./server/game-server.js");
+=======
 const crypto = require("crypto");
 const { Server } = require("socket.io");
 const QRCode = require("qrcode");
@@ -38,6 +39,7 @@ const io = new Server(server, {
     methods: ["GET", "POST"]
   }
 });
+>>>>>>> origin/main
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true });
@@ -48,6 +50,10 @@ app.get("/controller", (_req, res) => {
   res.setHeader("X-Robots-Tag", "noindex, nofollow");
   res.sendFile(path.join(__dirname, "controller.html"));
 });
+<<<<<<< HEAD
+app.use((_req, res) => {
+  res.status(404).sendFile(path.join(__dirname, "404.html"));
+=======
 
 function getLanIp() {
   if (process.env.HOST_IP) return process.env.HOST_IP.trim();
@@ -525,14 +531,11 @@ io.on("connection", (socket) => {
       }
     }
   });
+>>>>>>> origin/main
 });
 
 server.listen(PORT, "0.0.0.0", () => {
   const lan = getLanIp();
   console.log(`Jeeto Box server running on http://localhost:${PORT}`);
   if (lan) console.log(`LAN Controller URL: http://${lan}:${PORT}/controller`);
-});
-
-app.use((_req, res) => {
-  res.status(404).sendFile(path.join(__dirname, "404.html"));
 });

@@ -32,14 +32,25 @@ for (const item of copyTargets) {
   fs.cpSync(src, dest, { recursive: true });
 }
 
-const config = {
-  backendUrl: (process.env.BACKEND_URL || "").trim().replace(/\/+$/, ""),
-  publicAppUrl: (process.env.PUBLIC_APP_URL || "").trim().replace(/\/+$/, "")
-};
+// Serve the Socket.IO browser client as a static file so pages load without waiting on the backend.
+fs.mkdirSync(path.join(dist, "socket.io"), { recursive: true });
+fs.copyFileSync(
+  path.join(root, "node_modules", "socket.io", "client-dist", "socket.io.min.js"),
+  path.join(dist, "socket.io", "socket.io.js")
+);
+
+const backendUrl = (process.env.BACKEND_URL || "").trim().replace(/\/+$/, "");
+const publicAppUrl = (process.env.PUBLIC_APP_URL || "").trim().replace(/\/+$/, "");
+
+// On Netlify the backend (netlify/server/index.mjs) shares the site's own origin, so each deploy
+// talks to its own backend. Setting BACKEND_URL points the site at an external backend instead.
+const backendUrlExpr = !backendUrl && process.env.NETLIFY
+  ? "window.location.origin"
+  : JSON.stringify(backendUrl);
 
 fs.writeFileSync(
   path.join(dist, "js", "config.js"),
-  `window.JEETO_CONFIG = ${JSON.stringify(config)};\n`,
+  `window.JEETO_CONFIG = { backendUrl: ${backendUrlExpr}, publicAppUrl: ${JSON.stringify(publicAppUrl)} };\n`,
   "utf8"
 );
 
