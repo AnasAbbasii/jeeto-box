@@ -11,6 +11,7 @@ const { GameEngine } = require("../js/game.js");
 const PORT = Number(process.env.PORT) || 8000;
 const MAX_PLAYERS = 5;
 const MIN_PLAYERS = 2;
+const DEFAULT_PUBLIC_APP_URL = "https://jeeto-box.netlify.app";
 const MASCOTS = ["panda", "fox", "monkey", "rabbit", "bear"];
 const SOCH_LO_LINES = [
   "OYE! SOCH LO... ANDAR KUCH BHI HO SAKTA HAI!",
@@ -18,18 +19,31 @@ const SOCH_LO_LINES = [
   "PAKKA? Baad mein mat kehna Haye Allah!"
 ];
 
-const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGIN || "")
+const ENV_ORIGINS = (process.env.ALLOWED_ORIGIN || "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
+const ALLOWED_ORIGINS = ENV_ORIGINS.length
+  ? ENV_ORIGINS
+  : [process.env.URL || DEFAULT_PUBLIC_APP_URL];
 
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: ALLOWED_ORIGINS.length ? ALLOWED_ORIGINS : true,
+    origin: (origin, cb) => {
+      if (!origin || /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(origin)) {
+        return cb(null, true);
+      }
+      if (ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
+      return cb(new Error("CORS not allowed"));
+    },
     methods: ["GET", "POST"]
   }
+});
+
+app.get("/health", (_req, res) => {
+  res.json({ ok: true });
 });
 
 function getLanIp() {
@@ -74,7 +88,10 @@ function shuffle(arr) {
 const rooms = new Map();
 
 function buildControllerUrl(roomId, hostOverride, publicAppUrl) {
-  const pub = (publicAppUrl || process.env.PUBLIC_APP_URL || "").trim().replace(/\/+$/, "");
+  const fallbackPub = process.env.NODE_ENV === "production"
+    ? process.env.URL || DEFAULT_PUBLIC_APP_URL
+    : "";
+  const pub = (publicAppUrl || process.env.PUBLIC_APP_URL || fallbackPub).trim().replace(/\/+$/, "");
   if (pub && !/localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\./i.test(pub)) {
     return {
       url: `${pub}/controller?room=${encodeURIComponent(roomId)}`,
