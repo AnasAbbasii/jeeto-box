@@ -70,10 +70,9 @@
 
   const cfg = window.JEETO_CONFIG || {};
   const isLocalOrigin = /^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(window.location.hostname);
-  const canConnectBackend = isLocalOrigin || Boolean(cfg.backendUrl);
   // WebSocket first; fall back to HTTP polling on networks that block it.
-  const socketOptions = { transports: ["websocket", "polling"], tryAllTransports: true };
-  let socket = canConnectBackend && typeof io === "function"
+  const socketOptions = { transports: ["websocket", "polling"], tryAllTransports: true, reconnectionAttempts: 3 };
+  let socket = typeof io === "function"
     ? (cfg.backendUrl ? io(cfg.backendUrl, socketOptions) : io(socketOptions))
     : null;
   let roomId = null;
@@ -83,6 +82,9 @@
   let lastDelta = null;
   let turnMood = "state-idle";
   let lastCommentKey = "";
+  let localBusy = false;
+  let localPendingBoxId = null;
+  let localRevealTimer = null;
 
   function mountHostClones() {
     if (!hostDonkeyEl.querySelector(".mascot-svg") && mascots[0]) {
@@ -207,6 +209,14 @@
         hiddenTimer = setTimeout(() => socket.disconnect(), 5 * 60 * 1000);
       } else if (!socket.active) {
         socket.connect();
+      }
+    });
+
+    socket.on("connect_error", () => {
+      if (!roomId) {
+        qrImg.hidden = true;
+        qrFallback.hidden = false;
+        qrFallback.textContent = "Local Play Ready! (+ se players add karein)";
       }
     });
 
@@ -573,10 +583,125 @@
     GameAudio.play("jackpot");
   }
 
+  function runLocalRevealOutcome(boxId) {
+    localBusy = true;
+    boxGridEl.classList.add("is-dimmed");
+    const btn = boxGridEl.querySelector(`[data-box="${boxId}"]`);
+    if (btn) btn.classList.add("is-selected", "opening");
+    const selectLine = HostReactions.getLine("onSelect");
+    setHostComment(selectLine.host, selectLine.text);
+    VfxSystem?.emit("BOX_SELECTED", btn);
+    GameAudio.play("open");
+
+    setTimeout(() => {
+      const res = GameEngine.openBox(match, boxId);
+      boxGridEl.classList.remove("is-dimmed");
+      if (!res) {
+        localBusy = false;
+        renderGameplay();
+        return;
+      }
+
+      const reaction = HostReactions.getOutcomeReaction(res.box.reward, res.overtook);
+      setHostComment(reaction.host, reaction.text);
+      const boxEl = boxGridEl.querySelectorAll(".mbox")[boxId];
+      lastDelta = { playerId: res.player.id, value: res.delta };
+
+      if (res.overtook) {
+        GameAudio.play("overtake");
+        turnMood = "state-happy";
+        VfxSystem?.emit("PLAYER_OVERTAKES", leaderboardEl);
+      } else if (res.delta >= 200) {
+        GameAudio.play("jackpot");
+        turnMood = "state-happy";
+        VfxSystem?.emit("BIG_REWARD", revealStageEl);
+      } else if (res.delta > 0) {
+        GameAudio.play("prize");
+        turnMood = "state-playful";
+        VfxSystem?.emit("SMALL_REWARD", boxEl);
+      } else if (res.delta < 0) {
+        GameAudio.play("negative");
+        turnMood = "state-sad";
+        VfxSystem?.emit("PENALTY", revealStageEl);
+      } else {
+        GameAudio.play("empty");
+        turnMood = "state-shock";
+        VfxSystem?.emit("EMPTY_BOX", boxEl);
+      }
+
+      revealBadgeEl.textContent = res.delta >= 200 ? "JACKPOT!" : res.delta > 0 ? "BIG PRIZE!" : res.delta < 0 ? "OYE HOYE!" : "KHALI DABBA!";
+      revealIconEl.textContent = res.box.reward.icon;
+      revealNameEl.textContent = res.box.reward.title.toUpperCase();
+      revealPtsEl.textContent = res.delta > 0 ? `+${res.delta} POINTS` : res.delta < 0 ? `${res.delta} POINTS` : "0 POINTS";
+      revealPtsEl.className = `reveal-pts ${res.delta < 0 ? "is-neg" : res.delta === 0 ? "is-zero" : ""}`;
+      revealReactionEl.textContent = `${reaction.host === "donkey" ? "Donkey" : "Sheru Bhai"}: "${reaction.text}"`;
+      revealStageEl.hidden = false;
+      renderGameplay();
+      celebrateElement(boxEl);
+
+      setTimeout(() => {
+        revealStageEl.hidden = true;
+        lastDelta = null;
+        turnMood = "state-idle";
+        if (res.phase === "revealing_remaining") {
+          setHostComment("donkey", "YEH THAY WOH BOXES JO AAP MISS KAR GAYE!", { showSkip: true });
+          renderGameplay();
+          const step = () => {
+            const left = GameEngine.getRemainingBoxes(match);
+            if (!left.length) {
+              localBusy = false;
+              GameEngine.finishGame(match);
+              showCelebration();
+              return;
+            }
+            GameEngine.revealRemainingBox(match, left[0].id);
+            GameAudio.play("open");
+            renderBoxes();
+            localRevealTimer = setTimeout(step, 520);
+          };
+          localRevealTimer = setTimeout(step, 620);
+        } else {
+          localBusy = false;
+          const nextP = match.players[match.turnIndex];
+          setHostComment("donkey", `Ab ${nextP.name} ki baari hai! Dekh ke box chunna!`);
+          renderGameplay();
+        }
+      }, 1650);
+    }, 480);
+  }
+
+  function startLocalMatch(playerNames) {
+    clearTimeout(localRevealTimer);
+    localBusy = false;
+    localPendingBoxId = null;
+    lastDelta = null;
+    turnMood = "state-idle";
+    confettiLayer.innerHTML = "";
+    match = GameEngine.createMatch(playerNames);
+    roomState = {
+      status: "playing",
+      players: match.players.map((p) => ({ id: p.id, name: p.name, mascot: p.mascot, connected: true, isLocal: true }))
+    };
+    mountHostClones();
+    startScreen.hidden = true;
+    gameScreen.hidden = false;
+    gameStage.hidden = false;
+    leaderboardEl.hidden = false;
+    celebrationScene.hidden = true;
+    sochLoBackdrop.hidden = true;
+    setHostComment("sheru", "Sheru Bhai aa gaya! Chalo dekhte hain aaj kis ki qismat chamakti hai!");
+    renderGameplay();
+  }
+
   startBtn.addEventListener("click", () => {
     GameAudio.play("jackpot");
     if (socket && roomId) {
       socket.emit("host:start_game", { roomId, hostToken });
+      return;
+    }
+    const players = GameSetup.getPlayers(setupState);
+    if (players.length >= GameSetup.MIN_PLAYERS) {
+      startLocalMatch(players);
     }
   });
 
@@ -587,25 +712,57 @@
     const boxId = Number(btn.dataset.box);
     if (socket && roomId) {
       socket.emit("host:select_local_box", { roomId, hostToken, boxId });
+      return;
     }
+    if (localBusy || localPendingBoxId !== null) return;
+    const box = match.boxes[boxId];
+    if (!box || box.state !== "unopened") return;
+
+    if (GameEngine.shouldTriggerSochLo()) {
+      localBusy = true;
+      localPendingBoxId = boxId;
+      sochLoLine.textContent = "OYE! SOCH LO... ANDAR KUCH BHI HO SAKTA HAI!";
+      sochLoBackdrop.hidden = false;
+      setHostComment("sheru", "SOCH LO! Baad mein mujhe blame mat karna!");
+      GameAudio.play("sochlo");
+      return;
+    }
+    runLocalRevealOutcome(boxId);
   });
 
   sochLoConfirmBtn.addEventListener("click", () => {
     if (socket && roomId) {
       socket.emit("host:confirm_sochlo", { roomId, hostToken });
+      return;
     }
+    if (localPendingBoxId === null) return;
+    const boxId = localPendingBoxId;
+    localPendingBoxId = null;
+    sochLoBackdrop.hidden = true;
+    runLocalRevealOutcome(boxId);
   });
 
   skipRevealBtn.addEventListener("click", () => {
     if (socket && roomId) {
       socket.emit("host:skip_reveal", { roomId, hostToken });
+      return;
     }
+    if (!match || match.phase !== "revealing_remaining") return;
+    clearTimeout(localRevealTimer);
+    GameEngine.getRemainingBoxes(match).forEach((b) => GameEngine.revealRemainingBox(match, b.id));
+    localBusy = false;
+    GameEngine.finishGame(match);
+    showCelebration();
   });
 
   playAgainBtn.addEventListener("click", () => {
     GameAudio.play("select");
     if (socket && roomId) {
       socket.emit("host:play_again", { roomId, hostToken });
+      return;
+    }
+    if (match) {
+      startLocalMatch(match.players.map((p) => p.name));
     }
   });
 
@@ -627,10 +784,10 @@
   spawnParticles();
   renderSetupLocal();
 
-  if (!canConnectBackend) {
+  if (!socket) {
     qrImg.hidden = true;
     qrFallback.hidden = false;
-    qrFallback.textContent = "Backend server configure nahi hua. BACKEND_URL set karein.";
+    qrFallback.textContent = "Local Play Ready! (+ se players add karein)";
   }
 
   if (isLocalOrigin && new URLSearchParams(window.location.search).get("preview") === "game" && typeof GameEngine !== "undefined") {
