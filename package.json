@@ -1,0 +1,16 @@
+{
+  "name": "jeeto-box-party-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pakistani comic-book multiplayer mystery-box game with QR mobile controllers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}

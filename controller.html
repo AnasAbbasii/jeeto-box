@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffd84d">
+  <title>Controller | Jeeto Box!</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/controller.css">
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-halftone"></div>
+  </div>
+
+  <main class="c-app">
+    <header class="c-header">
+      <div class="c-brand">JEETO BOX!</div>
+      <div class="c-meta">
+        <span id="c-room-pill" class="c-pill">ROOM: ----</span>
+        <span id="c-conn-pill" class="c-pill is-conn">Connecting...</span>
+      </div>
+    </header>
+
+    <!-- 1. Join Screen -->
+    <section id="view-join" class="c-card">
+      <h1 class="c-title">GAME MEIN WELCOME!</h1>
+      <p class="c-sub">Apna naam likho aur game join karo.</p>
+
+      <form id="join-form" class="c-form" novalidate>
+        <label class="c-label" for="join-room">Room Code</label>
+        <input id="join-room" class="c-input c-input-code" type="text" maxlength="8" placeholder="ROOM CODE" autocomplete="off">
+
+        <label class="c-label" for="join-name">Player Name</label>
+        <input id="join-name" class="c-input" type="text" maxlength="14" placeholder="Apna naam likho..." autocomplete="off">
+
+        <p id="join-error" class="c-error" role="alert"></p>
+        <button id="btn-join" class="c-btn c-btn-primary" type="submit">Join Game!</button>
+      </form>
+    </section>
+
+    <!-- 2. Waiting Lobby -->
+    <section id="view-lobby" class="c-card" hidden>
+      <div class="c-badge-ok">WAH BHAI! GAME JOIN HO GAYA!</div>
+      <div id="lobby-mascot" class="c-mascot-big" aria-hidden="true"></div>
+      <h2 id="lobby-welcome" class="c-title">Welcome!</h2>
+      <p id="lobby-status" class="c-sub">Host ke start karne ka intezaar karo...</p>
+    </section>
+
+    <!-- 3. Active Controller -->
+    <section id="view-play" class="c-play" hidden>
+      <div class="c-player-bar">
+        <div id="play-mascot" class="c-mascot-sm" aria-hidden="true"></div>
+        <div class="c-player-info">
+          <div id="play-name" class="c-player-name">Player</div>
+          <div id="play-score" class="c-player-score">0 pts</div>
+        </div>
+        <div id="play-rank" class="c-rank-pill">#1</div>
+      </div>
+
+      <div id="turn-panel" class="c-turn-panel is-locked">
+        <div id="turn-headline" class="c-turn-headline">🔒 APNI BAARI KA INTEZAAR KARO!</div>
+        <p id="turn-sub" class="c-turn-sub">Thora sabr karo, tumhari baari bhi aaye gi.</p>
+      </div>
+
+      <div id="c-commentary" class="c-commentary" hidden></div>
+
+      <div id="c-box-grid" class="c-box-grid" aria-label="Unopened mystery boxes"></div>
+
+      <!-- Selection Confirmation Overlay -->
+      <div id="c-confirm" class="c-overlay" hidden>
+        <div class="c-modal">
+          <h2 id="confirm-title" class="c-modal-title">BOX 1 SELECT KARNA HAI?</h2>
+          <div class="c-modal-actions">
+            <button id="btn-confirm-back" class="c-btn c-btn-muted" type="button">Go Back</button>
+            <button id="btn-confirm-ok" class="c-btn c-btn-primary" type="button">Confirm Selection</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sheru Bhai SOCH LO Overlay -->
+      <div id="c-sochlo" class="c-overlay" hidden>
+        <div class="c-modal">
+          <div class="c-sochlo-tag">🦁 SHERU BHAI</div>
+          <h2 id="c-sochlo-line" class="c-modal-title">OYE! SOCH LO... ANDAR KUCH BHI HO SAKTA HAI!</h2>
+          <button id="btn-c-sochlo" class="c-btn c-btn-coral" type="button">SOCH LIYE!</button>
+        </div>
+      </div>
+
+      <!-- Waiting / Locked Reveal State -->
+      <div id="c-waiting" class="c-waiting" hidden>BOX SELECT HO GAYA! TV dekho...</div>
+    </section>
+
+    <!-- 4. Game Over -->
+    <section id="view-over" class="c-card" hidden>
+      <div class="c-badge-ok">GAME COMPLETE!</div>
+      <div id="over-mascot" class="c-mascot-big" aria-hidden="true"></div>
+      <h2 id="over-title" class="c-title">Full Paisa Wasool!</h2>
+      <p id="over-sub" class="c-sub">Host Play Again dabaye ga toh naya round shuru hoga.</p>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      var base = (window.JEETO_CONFIG && window.JEETO_CONFIG.backendUrl) || "";
+      document.write('<script src="' + base + '/socket.io/socket.io.js"><\/script>');
+    })();
+  </script>
+  <script src="js/mascots.js"></script>
+  <script src="js/controller.js"></script>
+</body>
+</html>

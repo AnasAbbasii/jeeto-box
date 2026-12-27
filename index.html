@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pakistani Mystery Box Game | Jeeto Box!</title>
+  <meta name="description" content="Ready for a surprise? Pick your mystery box, challenge your friends, and discover what's hidden inside! An entertaining Pakistani game-show experience packed with surprises, laughter, and unexpected twists.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffd84d">
+  <link rel="canonical" href="https://jeetobox.pk/">
+
+  <meta property="og:title" content="Pakistani Mystery Box Game | Jeeto Box!">
+  <meta property="og:description" content="Har Box Mein Ek Naya Surprise! Pick your mystery box, scan the QR code with friends, and chase the jackpot.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jeetobox.pk/">
+  <meta property="og:image" content="https://jeetobox.pk/assets/brand/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jeeto Box! — Pakistani Mystery Box Party Game featuring Donkey and Sheru Bhai">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pakistani Mystery Box Game | Jeeto Box!">
+  <meta name="twitter:description" content="Har Box Mein Ek Naya Surprise! Pick your mystery box, challenge your friends, and discover what's hidden inside!">
+  <meta name="twitter:image" content="https://jeetobox.pk/assets/brand/og-preview.png">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Jeeto Box!",
+      "description": "A Pakistani comic-book multiplayer mystery-box party game where players scan a QR code on their phones to pick boxes on the main screen.",
+      "url": "https://jeetobox.pk/",
+      "applicationCategory": "GameApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "image": "https://jeetobox.pk/assets/brand/og-preview.png"
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-burst"></div>
+    <div class="bg-halftone"></div>
+    <div class="bg-grain"></div>
+    <div id="particles" class="bg-particles"></div>
+    <div class="bg-doodles">
+      <span class="doodle d-star s1">★</span>
+      <span class="doodle d-star s2">✦</span>
+      <span class="doodle d-star s3">★</span>
+      <span class="doodle d-q q1">?</span>
+      <span class="doodle d-q q2">?</span>
+      <span class="doodle d-q q3">!</span>
+    </div>
+  </div>
+
+  <main id="screen-start" class="stage">
+    <div class="mascot-col mascot-left" aria-hidden="true">
+      <div id="bubble-donkey" class="speech-bubble bubble-left">Kya Scene Hai?</div>
+      <svg id="mascot-donkey" class="mascot-svg donkey-svg" viewBox="0 0 280 390" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="d-halftone" width="8" height="8" patternUnits="userSpaceOnUse">
+            <circle cx="2.5" cy="2.5" r="1.4" fill="#1b1026" opacity="0.16"/>
+          </pattern>
+          <pattern id="d-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#1b1026" stroke-width="1.4" opacity="0.14"/>
+          </pattern>
+        </defs>
+
+        <!-- Ground shadow -->
+        <ellipse cx="140" cy="368" rx="72" ry="12" fill="#1b1026" opacity="0.2"/>
+
+        <!-- Tail -->
+        <g class="donkey-tail">
+          <path d="M72 268 C42 268, 34 294, 46 312" fill="none" stroke="#1b1026" stroke-width="6" stroke-linecap="round"/>
+          <path d="M46 312 C34 318, 36 334, 48 332 C58 330, 58 316, 46 312 Z" fill="#3a2449" stroke="#1b1026" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Legs & Sneakers -->
+        <rect x="96" y="286" width="26" height="58" rx="12" fill="#38bdf8" stroke="#1b1026" stroke-width="5"/>
+        <rect x="148" y="286" width="26" height="58" rx="12" fill="#38bdf8" stroke="#1b1026" stroke-width="5"/>
+        <path d="M88 340 C88 328, 128 328, 130 344 L130 358 C130 364, 88 364, 88 356 Z" fill="#ff4d6d" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M90 354 L128 354" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+        <path d="M142 340 C142 328, 184 328, 186 344 L186 358 C186 364, 142 364, 142 356 Z" fill="#ff4d6d" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M144 354 L184 354" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Body / Hoodie -->
+        <path d="M78 202 C68 238, 72 288, 90 296 L184 296 C202 288, 206 238, 194 202 C178 182, 96 182, 78 202 Z" fill="#ff4d6d" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M78 202 C68 238, 72 288, 90 296 L184 296 C202 288, 206 238, 194 202 Z" fill="url(#d-halftone)"/>
+        <!-- Hoodie pocket & strings -->
+        <path d="M108 248 L166 248 L172 278 L102 278 Z" fill="#e03152" stroke="#1b1026" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M118 196 L137 224 L156 196" fill="none" stroke="#ffd13b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Arms -->
+        <path d="M80 208 C54 222, 48 250, 62 260 C72 266, 84 252, 86 236" fill="#b3a1bd" stroke="#1b1026" stroke-width="5" stroke-linecap="round"/>
+        <path d="M192 208 C220 212, 232 184, 224 170 C216 158, 198 168, 194 188" fill="#b3a1bd" stroke="#1b1026" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Head Group -->
+        <g class="donkey-head">
+          <!-- Oversized Ears -->
+          <g class="ear ear-left">
+            <path d="M100 94 C64 30, 40 16, 56 8 C78 0, 112 46, 120 84 Z" fill="#9c8aa5" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M98 84 C74 42, 62 26, 68 22 C77 18, 98 50, 106 78 Z" fill="#ff9ebb"/>
+          </g>
+          <g class="ear ear-right">
+            <path d="M170 88 C194 24, 222 10, 234 22 C244 34, 210 80, 188 98 Z" fill="#9c8aa5" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M178 84 C196 42, 212 30, 218 35 C224 41, 200 74, 184 90 Z" fill="#ff9ebb"/>
+          </g>
+
+          <!-- Hair tuft -->
+          <path d="M124 70 C116 44, 138 38, 142 62 C150 40, 168 48, 156 72 Z" fill="#3a2449" stroke="#1b1026" stroke-width="4.5" stroke-linejoin="round"/>
+
+          <!-- Head -->
+          <ellipse cx="140" cy="130" rx="58" ry="52" fill="#b3a1bd" stroke="#1b1026" stroke-width="5"/>
+          <ellipse cx="140" cy="130" rx="58" ry="52" fill="url(#d-hatch)"/>
+          <path d="M96 98 C110 86, 132 84, 148 88" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+          <!-- Muzzle -->
+          <ellipse cx="140" cy="160" rx="46" ry="32" fill="#ffe5d9" stroke="#1b1026" stroke-width="5"/>
+          <circle cx="122" cy="151" r="5" fill="#1b1026"/>
+          <circle cx="158" cy="151" r="5" fill="#1b1026"/>
+
+          <!-- Cheeky Grin -->
+          <path d="M114 166 Q140 188 168 164" fill="none" stroke="#1b1026" stroke-width="5" stroke-linecap="round"/>
+          <path d="M128 174 Q140 182 152 174 L149 180 Q140 186 131 180 Z" fill="#ffffff" stroke="#1b1026" stroke-width="2.5"/>
+
+          <!-- Expressive Eyes -->
+          <g class="eyes">
+            <ellipse cx="116" cy="116" rx="15" ry="17" fill="#ffffff" stroke="#1b1026" stroke-width="4.5"/>
+            <circle cx="121" cy="117" r="7.5" fill="#1b1026"/>
+            <circle cx="124" cy="113" r="3" fill="#ffffff"/>
+
+            <ellipse cx="164" cy="116" rx="15" ry="17" fill="#ffffff" stroke="#1b1026" stroke-width="4.5"/>
+            <circle cx="161" cy="117" r="7.5" fill="#1b1026"/>
+            <circle cx="164" cy="113" r="3" fill="#ffffff"/>
+          </g>
+
+          <ellipse cx="94" cy="142" rx="9" ry="5.5" fill="#ff8fab" opacity="0.75"/>
+          <ellipse cx="186" cy="142" rx="9" ry="5.5" fill="#ff8fab" opacity="0.75"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="center-col">
+      <div class="title-wrap">
+        <span class="title-burst b1" aria-hidden="true">★</span>
+        <span class="title-burst b2" aria-hidden="true">✦</span>
+        <h1 id="game-title" class="game-title" aria-label="Jeeto Box!">
+          <span class="title-word title-top">JEETO</span>
+          <span class="title-word title-bottom">BOX!</span>
+        </h1>
+        <p class="title-sub">Har Box Mein Ek Naya Surprise!</p>
+      </div>
+
+      <div class="slots-wrap">
+        <p class="slots-prompt">Players Add Karo!</p>
+        <section class="player-slots" id="player-slots" aria-label="Player slots"></section>
+      </div>
+
+      <button id="btn-start" class="btn-start" type="button" disabled>Chalo Shuru Karein!</button>
+
+      <div id="qr-panel" class="qr-panel" aria-label="Join by QR code">
+        <div class="qr-box">
+          <img id="qr-img" class="qr-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Scan QR code to join the game" width="180" height="180" hidden>
+          <div id="qr-fallback" class="qr-fallback" hidden>QR ready ho raha hai...</div>
+        </div>
+        <div class="qr-meta">
+          <div class="qr-headline">SCAN KARO AUR GAME JOIN KARO!</div>
+          <p class="qr-desc">Apne phone se QR scan karo.</p>
+          <span id="room-conn-count" class="qr-pill">0 / 5 Players</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mascot-col mascot-right" aria-hidden="true">
+      <div id="bubble-sheru" class="speech-bubble bubble-right">Sheru Bhai Aa Gaya!</div>
+      <svg id="mascot-sheru" class="mascot-svg sheru-svg" viewBox="0 0 290 390" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="s-halftone" width="8" height="8" patternUnits="userSpaceOnUse">
+            <circle cx="2.5" cy="2.5" r="1.4" fill="#1b1026" opacity="0.16"/>
+          </pattern>
+          <pattern id="s-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#1b1026" stroke-width="1.4" opacity="0.14"/>
+          </pattern>
+        </defs>
+
+        <!-- Ground shadow -->
+        <ellipse cx="145" cy="368" rx="76" ry="12" fill="#1b1026" opacity="0.22"/>
+
+        <!-- Swishing Lion Tail -->
+        <g class="sheru-tail">
+          <path d="M212 276 C246 270, 258 236, 240 218" fill="none" stroke="#1b1026" stroke-width="6" stroke-linecap="round"/>
+          <path d="M240 218 C256 208, 258 190, 242 188 C228 186, 224 206, 240 218 Z" fill="#9a3412" stroke="#1b1026" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Legs & Swagger Boots -->
+        <rect x="108" y="290" width="26" height="54" rx="12" fill="#2563eb" stroke="#1b1026" stroke-width="5"/>
+        <rect x="158" y="290" width="26" height="54" rx="12" fill="#2563eb" stroke="#1b1026" stroke-width="5"/>
+        <path d="M92 340 C92 328, 136 328, 138 344 L138 358 C138 364, 92 364, 92 356 Z" fill="#ffd13b" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M150 340 C150 328, 196 328, 198 344 L198 358 C198 364, 150 364, 150 356 Z" fill="#ffd13b" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+
+        <!-- Exaggerated Broad Chest / Show Jacket -->
+        <path d="M80 198 C66 238, 78 292, 102 298 L190 298 C214 292, 224 238, 208 198 C190 178, 98 178, 80 198 Z" fill="#9333ea" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M80 198 C66 238, 78 292, 102 298 L190 298 C214 292, 224 238, 208 198 Z" fill="url(#s-halftone)"/>
+
+        <!-- Popped Collar, V-Neck & Gold Medallion -->
+        <path d="M112 188 L144 248 L176 188 Z" fill="#fff6dc" stroke="#1b1026" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M126 196 Q144 226 162 196" fill="none" stroke="#ffd13b" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="144" cy="218" r="10" fill="#ffd13b" stroke="#1b1026" stroke-width="3.5"/>
+
+        <!-- Right Arm on Hip (swagger) -->
+        <path d="M206 208 C234 220, 236 254, 210 264 C198 268, 192 254, 198 242" fill="#fb923c" stroke="#1b1026" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Left Arm: Dramatic Finger-Gun Pointing Toward Center -->
+        <g class="sheru-point">
+          <path d="M82 212 C54 206, 36 184, 30 166" fill="none" stroke="#fb923c" stroke-width="18" stroke-linecap="round"/>
+          <path d="M82 212 C54 206, 36 184, 30 166" fill="none" stroke="#1b1026" stroke-width="5" stroke-linecap="round"/>
+          <!-- Finger gun hand -->
+          <path d="M16 154 C14 144, 32 142, 38 152 L46 166 C48 174, 34 182, 24 176 L10 170 C4 166, 6 156, 16 154 Z" fill="#fb923c" stroke="#1b1026" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Head & Exaggerated Fluffy Mane -->
+        <g class="sheru-head">
+          <path class="sheru-mane" d="M144 28 C166 26, 184 38, 194 54 C216 50, 234 68, 228 90 C246 106, 244 134, 226 148 C236 170, 218 192, 196 190 C184 208, 162 214, 144 206 C126 214, 104 208, 92 190 C70 192, 52 170, 62 148 C44 134, 42 106, 60 90 C54 68, 72 50, 94 54 C104 38, 122 26, 144 28 Z" fill="#c2410c" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M144 28 C166 26, 184 38, 194 54 C216 50, 234 68, 228 90 C246 106, 244 134, 226 148 C236 170, 218 192, 196 190 C184 208, 162 214, 144 206 C126 214, 104 208, 92 190 C70 192, 52 170, 62 148 C44 134, 42 106, 60 90 C54 68, 72 50, 94 54 C104 38, 122 26, 144 28 Z" fill="url(#s-halftone)"/>
+
+          <!-- Round Lion Ears -->
+          <circle cx="88" cy="76" r="15" fill="#fb923c" stroke="#1b1026" stroke-width="4.5"/>
+          <circle cx="88" cy="76" r="7" fill="#fed7aa"/>
+          <circle cx="200" cy="76" r="15" fill="#fb923c" stroke="#1b1026" stroke-width="4.5"/>
+          <circle cx="200" cy="76" r="7" fill="#fed7aa"/>
+
+          <!-- Face -->
+          <ellipse cx="144" cy="126" rx="54" ry="48" fill="#fb923c" stroke="#1b1026" stroke-width="5"/>
+          <ellipse cx="144" cy="126" rx="54" ry="48" fill="url(#s-hatch)"/>
+          <path d="M104 92 C120 82, 142 80, 160 84" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+          <!-- Muzzle -->
+          <ellipse cx="140" cy="150" rx="38" ry="25" fill="#ffedd5" stroke="#1b1026" stroke-width="4.5"/>
+          <path d="M128 139 L150 139 L139 151 Z" fill="#1b1026"/>
+
+          <!-- Funny Confident Smug Grin + Cheeky Fang -->
+          <g class="sheru-smirk">
+            <path d="M114 156 Q138 174 168 150" fill="none" stroke="#1b1026" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M153 156 L158 166 L163 153 Z" fill="#ffffff" stroke="#1b1026" stroke-width="2.5" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Asymmetric Meme Eyebrows (one raised, one cool/squinted) -->
+          <g class="sheru-brows">
+            <path d="M98 92 Q114 78 130 90" fill="none" stroke="#1b1026" stroke-width="5.5" stroke-linecap="round"/>
+            <path d="M156 96 Q172 90 186 98" fill="none" stroke="#1b1026" stroke-width="5.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Large Expressive Eyes looking toward center -->
+          <g class="eyes">
+            <ellipse cx="116" cy="114" rx="15" ry="17" fill="#ffffff" stroke="#1b1026" stroke-width="4.5"/>
+            <circle cx="111" cy="115" r="7.5" fill="#1b1026"/>
+            <circle cx="114" cy="111" r="3" fill="#ffffff"/>
+
+            <ellipse cx="168" cy="115" rx="14" ry="15" fill="#ffffff" stroke="#1b1026" stroke-width="4.5"/>
+            <circle cx="163" cy="116" r="7" fill="#1b1026"/>
+            <circle cx="166" cy="112" r="2.8" fill="#ffffff"/>
+          </g>
+
+          <ellipse cx="94" cy="142" rx="8" ry="5" fill="#ff8fab" opacity="0.7"/>
+          <ellipse cx="188" cy="142" rx="8" ry="5" fill="#ff8fab" opacity="0.7"/>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <section id="screen-game" class="game-screen" hidden aria-label="Mystery Box Gameplay">
+    <header class="game-top-bar">
+      <div id="turn-banner" class="turn-banner">
+        <div id="turn-mascot" class="turn-mascot" aria-hidden="true"></div>
+        <div class="turn-copy">
+          <span class="turn-badge">YOUR TURN</span>
+          <div id="turn-text" class="turn-text">AB PLAYER KI BAARI HAI!</div>
+        </div>
+      </div>
+
+      <div class="top-right-hud">
+        <button id="btn-skip-reveal" class="btn-skip" type="button" hidden>Skip Reveal</button>
+        <div id="leaderboard" class="leaderboard" aria-label="Live leaderboard"></div>
+      </div>
+    </header>
+
+    <div id="game-stage" class="game-stage">
+      <aside id="host-donkey" class="host-col host-left" aria-hidden="true">
+        <div id="donkey-speech" class="host-speech bubble-donkey" hidden>
+          <span class="speech-tag">DONKEY</span>
+          <span id="donkey-speech-text" class="speech-text">OYE! Aaj kis ki qismat chamkay gi?</span>
+        </div>
+      </aside>
+
+      <div class="game-center">
+        <div id="box-grid" class="box-grid" role="grid" aria-label="30 mystery boxes"></div>
+      </div>
+
+      <aside id="host-sheru" class="host-col host-right" aria-hidden="true">
+        <div id="sheru-speech" class="host-speech bubble-sheru" hidden>
+          <span class="speech-tag">SHERU BHAI</span>
+          <span id="sheru-speech-text" class="speech-text">Chalo bhai, dekhte hain andar kya chhupa hai!</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Cinematic 3-Stage Prize Reveal Overlay -->
+    <div id="reveal-stage" class="reveal-stage" hidden aria-live="polite">
+      <div class="reveal-spotlight" aria-hidden="true"></div>
+      <div class="reveal-burst" aria-hidden="true"></div>
+      <div class="reveal-card">
+        <div id="reveal-badge" class="reveal-badge">PRIZE REVEAL!</div>
+        <div id="reveal-icon" class="reveal-icon">🎁</div>
+        <h2 id="reveal-name" class="reveal-name">MEGA JACKPOT!</h2>
+        <div id="reveal-pts" class="reveal-pts">+500 POINTS</div>
+        <p id="reveal-reaction" class="reveal-reaction"></p>
+      </div>
+    </div>
+
+    <div id="celebration-scene" class="celebration-scene" hidden aria-label="Winner Celebration">
+      <div class="celebration-spotlight" aria-hidden="true"></div>
+      <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+      <h2 id="victory-title" class="victory-title">AUR AAJ KE CHAMPION HAIN...</h2>
+      <p id="victory-sub" class="victory-sub"></p>
+
+      <div id="celebration-lineup" class="celebration-lineup"></div>
+
+      <div id="celebration-comment" class="host-commentary celebration-comment">
+        <span id="celeb-speaker" class="comment-speaker">Sheru Bhai:</span>
+        <span id="celeb-text" class="comment-text">OYE HOYE! KYA JEET HAI!</span>
+      </div>
+
+      <div id="celebration-scores" class="celebration-scores"></div>
+
+      <div class="victory-actions">
+        <button id="btn-play-again" class="btn-start btn-play-again" type="button">Play Again!</button>
+        <button id="btn-back-setup" class="btn-secondary" type="button">Change Players</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="sochlo-backdrop" class="modal-backdrop sochlo-backdrop" hidden>
+    <div class="sochlo-card" role="dialog" aria-modal="true" aria-labelledby="sochlo-line">
+      <div class="sochlo-art" aria-hidden="true">
+        <svg viewBox="0 0 220 200" class="sochlo-svg" xmlns="http://www.w3.org/2000/svg">
+          <path d="M110 14 C132 12, 150 24, 160 40 C182 36, 200 54, 194 76 C212 92, 210 120, 192 134 C202 156, 184 178, 162 176 C150 194, 128 200, 110 192 C92 200, 70 194, 58 176 C36 178, 18 156, 28 134 C10 120, 8 92, 26 76 C20 54, 38 36, 60 40 C70 24, 88 12, 110 14 Z" fill="#c2410c" stroke="#1b1026" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="54" cy="62" r="14" fill="#fb923c" stroke="#1b1026" stroke-width="4.5"/>
+          <circle cx="166" cy="62" r="14" fill="#fb923c" stroke="#1b1026" stroke-width="4.5"/>
+          <ellipse cx="110" cy="112" rx="54" ry="48" fill="#fb923c" stroke="#1b1026" stroke-width="5"/>
+          <ellipse cx="108" cy="136" rx="38" ry="25" fill="#ffedd5" stroke="#1b1026" stroke-width="4.5"/>
+          <path d="M96 125 L118 125 L107 137 Z" fill="#1b1026"/>
+          <path d="M84 142 Q108 160 136 136" fill="none" stroke="#1b1026" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M122 142 L127 152 L132 139 Z" fill="#ffffff" stroke="#1b1026" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M64 78 Q80 64 96 76" fill="none" stroke="#1b1026" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M122 82 Q138 76 152 84" fill="none" stroke="#1b1026" stroke-width="5.5" stroke-linecap="round"/>
+          <ellipse cx="82" cy="100" rx="15" ry="17" fill="#ffffff" stroke="#1b1026" stroke-width="4.5"/>
+          <circle cx="84" cy="101" r="7.5" fill="#1b1026"/>
+          <circle cx="87" cy="97" r="3" fill="#ffffff"/>
+          <ellipse cx="134" cy="101" rx="14" ry="15" fill="#ffffff" stroke="#1b1026" stroke-width="4.5"/>
+          <circle cx="136" cy="102" r="7" fill="#1b1026"/>
+          <circle cx="139" cy="98" r="2.8" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div id="sochlo-line" class="sochlo-bubble">OYE! SOCH LO... ANDAR KUCH BHI HO SAKTA HAI!</div>
+      <button id="btn-sochlo-confirm" class="btn-start btn-sochlo" type="button">SOCH LIYE!</button>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title" class="modal-title">ADD PLAYER</h2>
+      <form id="player-form" novalidate>
+        <input id="player-input" class="modal-input" type="text" maxlength="14" placeholder="Naam likho..." autocomplete="off">
+        <p id="modal-error" class="modal-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="btn-modal-cancel">Cancel</button>
+          <button type="submit" class="btn-modal-submit">Join!</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script>
+    (function () {
+      var base = (window.JEETO_CONFIG && window.JEETO_CONFIG.backendUrl) || "";
+      document.write('<script src="' + base + '/socket.io/socket.io.js"><\/script>');
+    })();
+  </script>
+  <script src="js/audio.js"></script>
+  <script src="js/vfx.js"></script>
+  <script src="js/mascots.js"></script>
+  <script src="js/reactions.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

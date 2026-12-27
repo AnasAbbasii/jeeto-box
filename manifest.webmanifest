@@ -1,0 +1,16 @@
+{
+  "name": "Jeeto Box! — Pakistani Mystery Box Game",
+  "short_name": "Jeeto Box!",
+  "description": "Har Box Mein Ek Naya Surprise! A Pakistani comic-book multiplayer mystery-box party game.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#ffd84d",
+  "background_color": "#ffd84d",
+  "icons": [
+    { "src": "/assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/brand/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

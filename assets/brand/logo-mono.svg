@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 170" role="img" aria-label="Jeeto Box! Monochrome Logo">
+  <g transform="translate(18 28) rotate(-8)">
+    <rect x="0" y="22" width="76" height="68" rx="14" fill="none" stroke="#1b1026" stroke-width="6"/>
+    <rect x="-4" y="10" width="84" height="22" rx="9" fill="#1b1026"/>
+    <text x="38" y="72" text-anchor="middle" font-family="Titan One, Fredoka, sans-serif" font-size="38" font-weight="900" fill="#1b1026">?</text>
+  </g>
+  <g transform="translate(114 14) rotate(-2)">
+    <text x="0" y="58" font-family="Titan One, Fredoka, sans-serif" font-size="62" font-weight="900" fill="#1b1026">JEETO</text>
+    <text x="10" y="122" font-family="Titan One, Fredoka, sans-serif" font-size="68" font-weight="900" fill="#1b1026">BOX!</text>
+  </g>
+</svg>

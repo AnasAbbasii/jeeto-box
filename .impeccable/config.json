@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-27T07:55:41.284Z",
+        "reason": "Comic-book title uses 10px #1b1026 -webkit-text-stroke with paint-order: stroke fill"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "controller.html"
+        ],
+        "createdAt": "2026-12-27T08:33:12.639Z",
+        "reason": "Comic-book brand header uses 4px #1b1026 -webkit-text-stroke with paint-order: stroke fill"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-27T09:08:38.818Z",
+        "reason": "Comic-book 404 heading uses 6px #1b1026 -webkit-text-stroke with paint-order: stroke fill"
+      }
+    ]
+  }
+}
